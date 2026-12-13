@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khushi Bhati | AI & Software Developer</title>
+<meta name="description" content="Khushi Bhati — AI & Data Science student, software developer and builder of intelligent applications.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#080b12;
+  --panel:#101521;
+  --text:#edf1fa;
+  --muted:#9aa5b7;
+  --purple:#a78bfa;
+  --cyan:#67e8f9;
+  --border:rgba(255,255,255,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.aurora{
+ position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:radial-gradient(ellipse at 15% 15%,rgba(124,58,237,.17),transparent 35%),
+ radial-gradient(ellipse at 85% 45%,rgba(34,211,238,.10),transparent 35%);
+}
+.container{width:min(1120px,90%);margin:auto}
+nav{
+ position:fixed;top:0;width:100%;z-index:100;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:20px 6%;background:rgba(8,11,18,.83);
+ backdrop-filter:blur(18px);border-bottom:1px solid var(--border)
+}
+.logo{font-family:"Space Grotesk";font-weight:700;font-size:1.4rem}
+.logo span,.gradient{background:linear-gradient(100deg,var(--purple),var(--cyan));background-clip:text;color:transparent}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:.85rem;color:var(--muted);transition:.3s}
+.nav-links a:hover{color:white}
+.nav-cta,.primary{
+ background:linear-gradient(100deg,#8b5cf6,#6366f1);
+ padding:11px 20px;border-radius:9px;font-size:.85rem;font-weight:600;
+ transition:.3s;display:inline-block
+}
+.nav-cta:hover,.primary:hover{transform:translateY(-3px);box-shadow:0 8px 25px #8b5cf644}
+.menu{display:none;background:none;color:white;border:0;font-size:1.7rem;cursor:pointer}
+section{padding:110px 0;scroll-margin-top:70px}
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:130px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:60px}
+.availability{display:inline-flex;align-items:center;gap:9px;border:1px solid #34d39944;background:#10b98112;padding:9px 15px;border-radius:30px;color:#6ee7b7;font-size:.8rem;margin-bottom:28px}
+.dot{height:8px;width:8px;background:#34d399;border-radius:50%;box-shadow:0 0 12px #34d399}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif}
+.hero h1{font-size:clamp(2.8rem,6vw,5rem);line-height:1.08;letter-spacing:-3px;margin-bottom:22px}
+.hero-desc{color:var(--muted);line-height:1.9;max-width:580px;font-size:1rem}
+.hero-buttons{display:flex;gap:15px;margin-top:32px;flex-wrap:wrap}
+.outline{padding:11px 20px;border:1px solid var(--border);border-radius:9px;font-size:.85rem;transition:.3s}
+.outline:hover{border-color:var(--purple);color:var(--purple)}
+.stats{display:flex;gap:38px;margin-top:55px;flex-wrap:wrap}
+.stat strong{font-family:"Space Grotesk";font-size:1.7rem;display:block}
+.stat span{font-size:.75rem;color:var(--muted)}
+.hero-art{display:flex;justify-content:center;position:relative}
+.avatar{
+ width:280px;height:280px;border-radius:35%;
+ display:flex;align-items:center;justify-content:center;
+ font-family:"Space Grotesk";font-size:6rem;font-weight:700;
+ background:linear-gradient(135deg,#7c3aed,#0891b2);
+ box-shadow:0 0 100px #8b5cf633;
+ border:1px solid #ffffff25;transform:rotate(-5deg)
+}
+.float{
+ position:absolute;background:#151c2a;border:1px solid var(--border);
+ border-radius:12px;padding:13px 17px;font-size:.8rem;
+ box-shadow:0 15px 35px #0005
+}
+.float.one{top:10%;right:-5%}
+.float.two{bottom:12%;left:-5%}
+.eyebrow{font-size:.75rem;color:var(--cyan);letter-spacing:2px;font-weight:600;margin-bottom:14px}
+.section-title{font-size:2.5rem;letter-spacing:-1.5px;margin-bottom:17px}
+.section-desc{color:var(--muted);line-height:1.8;max-width:620px}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:65px;align-items:center}
+.about-text p{color:var(--muted);line-height:1.95;margin-top:17px}
+.about-text em{color:var(--cyan);font-style:normal}
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.about-card,.skill-card,.project-card,.timeline-card,.blog-card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:24px;transition:.3s
+}
+.about-card:hover,.skill-card:hover,.project-card:hover{transform:translateY(-5px);border-color:#a78bfa66}
+.about-card strong{font-family:"Space Grotesk";font-size:1.8rem;display:block;color:var(--purple)}
+.about-card span{font-size:.77rem;color:var(--muted);line-height:1.5}
+.skills-section,.experience-section,.contact-section{background:rgba(255,255,255,.015)}
+.center{text-align:center}
+.center .section-desc{margin:auto}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:35px 0}
+.filter{
+ border:1px solid var(--border);background:transparent;color:var(--muted);
+ padding:9px 17px;border-radius:25px;cursor:pointer;font-size:.8rem
+}
+.filter.active,.filter:hover{background:#8b5cf622;border-color:var(--purple);color:white}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.skill-card{padding:22px}
+.skill-icon{font-size:1.6rem;margin-bottom:15px}
+.skill-card h3{font-size:1rem;margin-bottom:6px}
+.skill-card p{font-size:.75rem;color:var(--muted)}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:35px}
+.project-card{padding:0;overflow:hidden}
+.project-top{height:145px;background:linear-gradient(135deg,#34206c,#102e48);display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+.project-body{padding:25px}
+.project-body h3{font-size:1.25rem;margin-bottom:10px}
+.project-body p{color:var(--muted);font-size:.85rem;line-height:1.8}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}
+.tag{background:#a78bfa15;border:1px solid #a78bfa30;color:#c4b5fd;padding:6px 10px;border-radius:20px;font-size:.68rem}
+.project-link{font-size:.8rem;color:var(--cyan);font-weight:600}
+.timeline{margin-top:35px;border-left:1px solid #8b5cf655;padding-left:30px}
+.timeline-card{position:relative;margin-bottom:20px}
+.timeline-card:before{content:"";position:absolute;left:-37px;top:25px;width:12px;height:12px;background:var(--purple);border-radius:50%;box-shadow:0 0 15px var(--purple)}
+.timeline-card small{color:var(--cyan);font-size:.75rem}
+.timeline-card h3{margin:9px 0}
+.timeline-card p{color:var(--muted);font-size:.85rem;line-height:1.8}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px}
+.contact-form{display:grid;gap:17px}
+.contact-form label{font-size:.8rem;color:var(--muted)}
+.contact-form input,.contact-form textarea{
+ width:100%;margin-top:8px;background:var(--panel);border:1px solid var(--border);
+ padding:14px;color:white;border-radius:9px;font-family:Inter;outline:none
+}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--purple)}
+.contact-form textarea{height:130px;resize:vertical}
+.contact-form button{border:0;color:white;cursor:pointer;font-family:Inter}
+.contact-info{display:flex;flex-direction:column;gap:18px}
+.contact-item{display:flex;align-items:center;gap:15px;padding:17px;background:var(--panel);border:1px solid var(--border);border-radius:12px}
+.contact-icon{font-size:1.4rem}
+.contact-item small{color:var(--muted);display:block;margin-bottom:5px}
+.contact-item strong{font-size:.85rem;overflow-wrap:anywhere}
+footer{padding:30px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:.8rem}
+footer span{color:var(--purple)}
+.fade{opacity:0;transform:translateY(20px);transition:all .7s}
+.fade.show{opacity:1;transform:translateY(0)}
+.hidden{display:none!important}
+@media(max-width:850px){
+ .nav-links{display:none;position:absolute;top:70px;left:0;width:100%;background:#101521;padding:25px;flex-direction:column;gap:22px}
+ .nav-links.open{display:flex}
+ .menu{display:block}.nav-cta{display:none}
+ .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+ .hero-art{margin-top:30px}
+ .skills-grid{grid-template-columns:repeat(2,1fr)}
+ .projects-grid{grid-template-columns:1fr}
+ .hero{padding-top:130px}
+ .about-grid{gap:35px}
+}
+@media(max-width:480px){
+ section{padding:80px 0}
+ .stats{gap:22px}
+ .avatar{width:220px;height:220px;font-size:5rem}
+ .float.one{right:-2%}.float.two{left:-2%}
+ .skills-grid{grid-template-columns:1fr 1fr}
+ .about-cards{gap:10px}
+ .about-card{padding:15px}
+ .section-title{font-size:2rem}
+}
+</style>
+</head>
+
+<body>
+<div class="aurora"></div>
+
+<nav>
+ <a href="#home" class="logo">khushi<span>.dev</span></a>
+ <ul class="nav-links" id="navLinks">
+  <li><a href="#about">About</a></li>
+  <li><a href="#skills">Skills</a></li>
+  <li><a href="#projects">Projects</a></li>
+  <li><a href="#journey">Journey</a></li>
+  <li><a href="#contact">Contact</a></li>
+ </ul>
+ <a href="#contact" class="nav-cta">Let's Connect ↗</a>
+ <button class="menu" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="fade">
+   <div class="availability"><span class="dot"></span> Open to Internships & Opportunities</div>
+   <h1>Turning ideas into <span class="gradient">intelligent</span> experiences.</h1>
+   <p class="hero-desc">
+    Hey, I'm <strong>Khushi Bhati</strong> — an AI & Data Science undergraduate,
+    software developer and technology enthusiast. I love building meaningful
+    applications, exploring AI and solving real-world problems through code.
+   </p>
+   <div class="hero-buttons">
+    <a href="#projects" class="primary">Explore My Work ↗</a>
+    <a href="#contact" class="outline">Get In Touch</a>
+   </div>
+   <div class="stats">
+    <div class="stat"><strong>4+</strong><span>Projects</span></div>
+    <div class="stat"><strong>2027</strong><span>Graduation</span></div>
+    <div class="stat"><strong>AI + Dev</strong><span>My Focus</span></div>
+   </div>
+  </div>
+  <div class="hero-art fade">
+   <div class="avatar">KB</div>
+   <div class="float one">⚡ AI & Data Science</div>
+   <div class="float two">💻 Building the future</div>
+  </div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+ <div class="container about-grid">
+  <div class="about-text fade">
+   <div class="eyebrow">// ABOUT ME</div>
+   <h2 class="section-title">A little about <span class="gradient">myself.</span></h2>
+   <p>
+    I'm a B.Tech student specializing in <em>Artificial Intelligence & Data Science</em>
+    at Graphic Era University, Dehradun.
+   </p>
+   <p>
+    I enjoy working at the intersection of software development and artificial
+    intelligence. From developing full-stack applications to experimenting with
+    intelligent systems, I love transforming ideas into practical solutions.
+   </p>
+   <p>
+    I've worked on projects involving Python, C++, JavaScript, FastAPI,
+    machine learning concepts and database technologies. I also enjoy leading
+    teams, collaborating and continuously learning new technologies.
+   </p>
+   <div style="margin-top:25px">
+    <a href="https://github.com/Kbkhushii" target="_blank" class="primary">Visit My GitHub ↗</a>
+   </div>
+  </div>
+  <div class="about-cards fade">
+   <div class="about-card"><strong>AI</strong><span>Artificial Intelligence & Data Science</span></div>
+   <div class="about-card"><strong>Dev</strong><span>Software & Full Stack Development</span></div>
+   <div class="about-card"><strong>Team</strong><span>Project Leadership & Collaboration</span></div>
+   <div class="about-card"><strong>∞</strong><span>Curiosity & Continuous Learning</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+ <div class="container">
+  <div class="center fade">
+   <div class="eyebrow">// MY TOOLKIT</div>
+   <h2 class="section-title">Technologies I <span class="gradient">work with.</span></h2>
+   <p class="section-desc">A growing collection of languages, frameworks and tools I use to build applications.</p>
+  </div>
+  <div class="filters">
+   <button class="filter active" onclick="filterSkills('All',this)">All</button>
+   <button class="filter" onclick="filterSkills('Programming',this)">Programming</button>
+   <button class="filter" onclick="filterSkills('Frontend',this)">Frontend</button>
+   <button class="filter" onclick="filterSkills('Backend',this)">Backend</button>
+   <button class="filter" onclick="filterSkills('Database',this)">Database</button>
+   <button class="filter" onclick="filterSkills('Tools',this)">Tools</button>
+  </div>
+  <div class="skills-grid" id="skillsGrid">
+   <div class="skill-card" data-cat="Programming"><div class="skill-icon">🐍</div><h3>Python</h3><p>Programming & AI</p></div>
+   <div class="skill-card" data-cat="Programming"><div class="skill-icon">⚡</div><h3>C++</h3><p>Problem Solving & DSA</p></div>
+   <div class="skill-card" data-cat="Programming"><div class="skill-icon">☕</div><h3>Java</h3><p>Object-Oriented Programming</p></div>
+   <div class="skill-card" data-cat="Programming"><div class="skill-icon">C</div><h3>C</h3><p>Programming Fundamentals</p></div>
+   <div class="skill-card" data-cat="Frontend"><div class="skill-icon">🌐</div><h3>HTML & CSS</h3><p>Web Development</p></div>
+   <div class="skill-card" data-cat="Frontend"><div class="skill-icon">🟨</div><h3>JavaScript</h3><p>Interactive Applications</p></div>
+   <div class="skill-card" data-cat="Frontend"><div class="skill-icon">⚛️</div><h3>React</h3><p>Frontend Development</p></div>
+   <div class="skill-card" data-cat="Backend"><div class="skill-icon">🚀</div><h3>FastAPI</h3><p>Python APIs</p></div>
+   <div class="skill-card" data-cat="Backend"><div class="skill-icon">🟢</div><h3>Node.js</h3><p>Backend Fundamentals</p></div>
+   <div class="skill-card" data-cat="Database"><div class="skill-icon">🐬</div><h3>MySQL</h3><p>Relational Databases</p></div>
+   <div class="skill-card" data-cat="Database"><div class="skill-icon">🍃</div><h3>MongoDB</h3><p>NoSQL Databases</p></div>
+   <div class="skill-card" data-cat="Tools"><div class="skill-icon">🐙</div><h3>Git & GitHub</h3><p>Version Control</p></div>
+   <div class="skill-card" data-cat="Tools"><div class="skill-icon">🐳</div><h3>Docker</h3><p>Containerization</p></div>
+   <div class="skill-card" data-cat="Tools"><div class="skill-icon">📓</div><h3>Jupyter</h3><p>Python Development</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+ <div class="container">
+  <div class="center fade">
+   <div class="eyebrow">// WHAT I'VE BUILT</div>
+   <h2 class="section-title">Featured <span class="gradient">Projects.</span></h2>
+   <p class="section-desc">A few things I've worked on, combining creativity, engineering and problem-solving.</p>
+  </div>
+  <div class="filters">
+   <button class="filter active" onclick="filterProjects('All',this)">All Projects</button>
+   <button class="filter" onclick="filterProjects('AI',this)">AI & Research</button>
+   <button class="filter" onclick="filterProjects('Web',this)">Web Applications</button>
+   <button class="filter" onclick="filterProjects('Other',this)">Other</button>
+  </div>
+  <div class="projects-grid" id="projectsGrid">
+
+   <article class="project-card" data-cat="AI">
+    <div class="project-top">🛡️</div>
+    <div class="project-body">
+     <h3>Fileless Malware Detection</h3>
+     <p>A major research project focused on identifying fileless malware through Windows Sysmon telemetry, behavioral indicators and security event analysis.</p>
+     <div class="tags"><span class="tag">Python</span><span class="tag">Sysmon</span><span class="tag">Cybersecurity</span><span class="tag">Data Analysis</span></div>
+     <a class="project-link" href="https://github.com/Kbkhushii/Fileless_malware_detection_major_project" target="_blank">View on GitHub ↗</a>
+    </div>
+   </article>
+
+   <article class="project-card" data-cat="Web">
+    <div class="project-top">📚</div>
+    <div class="project-body">
+     <h3>SmartPrep</h3>
+     <p>An interactive PYQ-solving platform designed to help students practice questions, monitor learning progress and identify weak topics.</p>
+     <div class="tags"><span class="tag">Full Stack</span><span class="tag">React</span><span class="tag">Firebase</span><span class="tag">AI</span></div>
+     <a class="project-link" href="https://github.com/Kbkhushii/SmartPrep-An-Interactive-GATE-University-PYQ-Assessment-Platform" target="_blank">View on GitHub ↗</a>
+    </div>
+   </article>
+
+   <article class="project-card" data-cat="AI">
+    <div class="project-top">🤖</div>
+    <div class="project-body">
+     <h3>AgentEval Studio</h3>
+     <p>An evaluation platform exploring how AI agents and LLM-powered applications can be tested and evaluated through structured workflows.</p>
+     <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">LLMs</span></div>
+     <span class="project-link">Backend Development</span>
+    </div>
+   </article>
+
+   <article class="project-card" data-cat="Web">
+    <div class="project-top">📅</div>
+    <div class="project-body">
+     <h3>CareQueue</h3>
+     <p>A healthcare scheduling project designed to make appointment management and patient scheduling more organized.</p>
+     <div class="tags"><span class="tag">Healthcare</span><span class="tag">Scheduling</span><span class="tag">Software Development</span></div>
+     <span class="project-link">Healthcare Application</span>
+    </div>
+   </article>
+
+   <article class="project-card" data-cat="Other">
+    <div class="project-top">🎮</div>
+    <div class="project-body">
+     <h3>Curious-Gloves</h3>
+     <p>An interactive game development project where I worked as Team Leader and AI Integrator, contributing to gameplay and AI integration.</p>
+     <div class="tags"><span class="tag">C++</span><span class="tag">C#</span><span class="tag">Unity</span><span class="tag">Team Leadership</span></div>
+     <span class="project-link">Game Development</span>
+    </div>
+   </article>
+
+   <article class="project-card" data-cat="AI">
+    <div class="project-top">🧠</div>
+    <div class="project-body">
+     <h3>SmartRAG Optimizer</h3>
+     <p>A cost-aware RAG chatbot project exploring retrieval-augmented generation and efficient AI application workflows.</p>
+     <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">RAG</span><span class="tag">LLMs</span></div>
+     <span class="project-link">AI Application Development</span>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="experience-section" id="journey">
+ <div class="container">
+  <div class="fade">
+   <div class="eyebrow">// MY JOURNEY</div>
+   <h2 class="section-title">Learning, building & <span class="gradient">growing.</span></h2>
+   <p class="section-desc">My journey through education, projects and technology.</p>
+  </div>
+  <div class="timeline">
+   <div class="timeline-card">
+    <small>2023 — 2027 (Expected)</small>
+    <h3>B.Tech — Artificial Intelligence & Data Science</h3>
+    <p>Graphic Era University, Dehradun. Exploring computer science, AI, data science and software engineering.</p>
+   </div>
+   <div class="timeline-card">
+    <small>2025</small>
+    <h3>Game Development & AI Integration</h3>
+    <p>Worked as Team Leader and AI Integrator on Curious-Gloves using C++, C# and Unity.</p>
+   </div>
+   <div class="timeline-card">
+    <small>2026</small>
+    <h3>Full Stack & AI Application Development</h3>
+    <p>Built projects including SmartPrep, CareQueue, SmartRAG Optimizer and AgentEval Studio.</p>
+   </div>
+   <div class="timeline-card">
+    <small>2026 — Present</small>
+    <h3>Major Project — Fileless Malware Detection</h3>
+    <p>Working on Sysmon-based telemetry collection and behavioral analysis for fileless malware research.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+ <div class="container">
+  <div class="center fade">
+   <div class="eyebrow">// LET'S CONNECT</div>
+   <h2 class="section-title">Have an idea? Let's <span class="gradient">build it.</span></h2>
+   <p class="section-desc">I'm open to internship opportunities, collaborations and interesting projects. Let's connect!</p>
+  </div>
+  <div class="contact-grid fade">
+   <form class="contact-form" onsubmit="sendMessage(event)">
+    <div><label>Your Name<input id="name" required placeholder="Your name"></label></div>
+    <div><label>Your Email<input id="email" type="email" required placeholder="you@example.com"></label></div>
+    <div><label>Subject<input id="subject" required placeholder="Internship / Collaboration"></label></div>
+    <div><label>Message<textarea id="message" required placeholder="Tell me about your idea..."></textarea></label></div>
+    <button class="primary" type="submit">Send Message ↗</button>
+   </form>
+   <div class="contact-info">
+    <a class="contact-item" href="https://github.com/Kbkhushii" target="_blank">
+     <span class="contact-icon">🐙</span><div><small>GitHub</small><strong>github.com/Kbkhushii</strong></div>
+    </a>
+    <a class="contact-item" href="mailto:YOUR_EMAIL@example.com">
+     <span class="contact-icon">📧</span><div><small>Email</small><strong>Add your email address</strong></div>
+    </a>
+    <div class="contact-item">
+     <span class="contact-icon">🎓</span><div><small>University</small><strong>Graphic Era University</strong></div>
+    </div>
+    <div class="contact-item">
+     <span class="contact-icon">📍</span><div><small>Location</small><strong>India</strong></div>
+    </div>
+    <div class="contact-item">
+     <span class="contact-icon">💼</span><div><small>Opportunities</small><strong>Internships & Collaborations</strong></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="container">
+  <p>© 2026 Khushi Bhati · Designed & Built with <span>♥</span></p>
+  <p style="margin-top:8px">Turning curiosity into code.</p>
+ </div>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.remove('open');
+ });
+});
+
+function filterSkills(category,button){
+ document.querySelectorAll('#skillsGrid .skill-card').forEach(card=>{
+  card.classList.toggle('hidden',category!=='All' && card.dataset.cat!==category);
+ });
+ button.parentElement.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+}
+
+function filterProjects(category,button){
+ document.querySelectorAll('#projectsGrid .project-card').forEach(card=>{
+  card.classList.toggle('hidden',category!=='All' && card.dataset.cat!==category);
+ });
+ button.parentElement.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+}
+
+// Reveal animations
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+
+// Contact opens the user's email application
+function sendMessage(event){
+ event.preventDefault();
+ const name=document.getElementById('name').value;
+ const email=document.getElementById('email').value;
+ const subject=document.getElementById('subject').value;
+ const message=document.getElementById('message').value;
+
+ const recipient='YOUR_EMAIL@example.com';
+
+ if(recipient==='YOUR_EMAIL@example.com'){
+  alert('Please add your real email address in the contact section and JavaScript first.');
+  return;
+ }
+
+ const body=`Name: ${name}\nEmail: ${email}\n\n${message}`;
+ window.location.href=`mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+</script>
+</body>
+</html>
